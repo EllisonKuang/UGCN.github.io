@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>UGCN</title>
+    <style type="text/css">
+        body{
+        	background-color: white;
+        }
+        .links{
+        	text-decoration: none;
+        	color: #0066CC;
+        }
+        .p2{
+        	padding-top: 20px;
+        	font-size: 25px;
+        }
+        .p1{
+        	text-align:justify;
+        	text-justify:inter-ideograph;
+        }
+		
+		.left {
+			text-align: left;
+			border: 1px dotted black;
+			width: 50%;
+		}
+        a{
+        	font-family: Sans-serif;
+        }
+        p{
+        	font-family: Sans-serif;
+        }
+        ul{
+        	font-family: Sans-serif;
+        }
+    </style>
+</head>
+<body>
+	<div align="center" style="padding-top: 30px;">
+	<p style="font-size:35px;">Connecting Generation with Compression:<br>
+		Unified Generative Coding with Semantic Guidance</p>
+
+	<a href="mailto:kuanghw@stu.pku.edu.cn" class="links">Haowei Kuang</a> <sup>1</sup> &nbsp; &nbsp;
+	<a href="mailto:calvincao@stu.pku.edu.cn" class="links">Yu Cao</a> <sup>1</sup> &nbsp; &nbsp;
+	<a href="mailto:yangwh@pcl.ac.cn" class="links">Wenhan Yang</a> <sup>2</sup>&nbsp; &nbsp;
+	<a href="mailto:guozongming@pku.edu.cn" class="links">Zongming Guo</a> <sup>1</sup>&nbsp; &nbsp;
+	<a href="mailto:liujiaying@pku.edu.cn" class="links">Jiaying Liu</a> <sup>1</sup>
+
+	<br>
+	<p class="para-3"><span class="p1"><sup>1</sup> Wangxuan Institute of Computer Technology, Peking University</span></p>
+		<p class="para-3"><span class="p1"><sup>2</sup> Peng Cheng Laboratory</span></p>
+
+		<p class="para-3"><span class="p1"> <i>Accepted by ICME</i> 2026.</span></p>
+
+	</div>
+
+	<div align="left" style="padding-left: 15%; padding-right: 15%; padding-bottom: 30px;">
+
+		<p class='p2'> Abstract </p> 
+		<p class='p1'>The rapid development of artificial intelligence-generated content (AIGC) raises growing interest in compressing generative images. However, existing practices typically separate generation and compression processes, due to their intrinsic opposing entropy increase and decrease, leading to ineffective processing and leaving room for further optimization in generative image compression. To address this issue, this paper proposes a generation-with-compression paradigm that jointly optimizes both processes with a Holistic Entropy Constraint, preventing meaningless signal entropy increase and narrowing the gap between generation and compression distributions bidirectionally. 
+Specifically, a Unified Generative Compression Network is designed from three perspectives to achieve optimization for such a constraint.
+First, at the architecture level, a compression-aware diffusion framework is designed, which incorporates rate constraints during the generation training, enabling compression-aware image generation with lower signal entropy.
+Then, on the model design end, a semantic attention guided mechanism is employed, which dynamically allocates bitrates at the regional level, ensuring the preservation of critical structural and semantic features within the image.
+Finally, for the representation space, the proposed joint generative compression framework integrates an adaptive latent compression network into a generative model that enables a joint optimization at the unified latent space to minimize information loss and computational overhead. Extensive experiments validate the superiority of our method to existing compression techniques.</p>
+
+		<p class='p2'> Method </p>
+
+		<p class='p1'>The methodology comprises three key components: a Compression-Aware Diffusion Model (CADM) fine-tuned with rate constraints to generate high-quality images with better compressibility ; a Semantic-Driven Aggregation (SDA) module that adaptively fuses outputs from the original model and CADM using semantic attention maps to preserve critical structural and semantic features ; and an adaptive latent compression module that dynamically allocates bitrates based on semantic importance to minimize information loss and computational overhead.
+		</p>
+
+		<div align="center">
+			<img src="arch.png" width="60%">
+		</div>
+		<p class='p1'>Figure 1. The overview of our proposed Unified Generative Compression Network. (a) The overall network structure. (b) The comparison between our generation-with-compression paradigm and conventional generation-then-compression paradigm. Through joint optimization, the diffusion model tends to generate better
+compressed images, while the compression model tends to better predict the distribution of the generated images, achieving bidirectional distribution alignment.</p>
+
+		<div align="center">
+			<img src="arch2.png" width="80%">
+		</div>
+		<p class='p1'>Figure 2. The overall processing pipeline of our proposed Semantic-Driven Aggregation (SDA) module.</p>
+
+		<p class='p2'> Results </p>
+
+		<div align="center">
+			<img src="rd-curve.png" width="60%">
+		</div>
+		<p class='p1'>Figure 3. The R-D performance of our proposed method and others. The compared methods include state-of-the-art LIC models and conventional image codecs.</p>
+
+		<div align="center">
+			<img src="subject.png" width="80%">
+		</div>
+		<p class='p1'>Figure 4. Visual comparisons with state-of-the-art methods. The leftmost column of the legend displays the semantic maps extracted by our approach alongside the corresponding prompts, where brown highlights the target semantic keywords. We provide further analysis that focuses on subjective results in the main text. [Zoom in for best view]</p>
+		<br>
+
+<!--		<p class='p2'> Resources </p> -->
+<!--		<p class='p1'>-->
+<!--			<ul style="line-height:15px">-->
+<!--			　　<li> Paper: <a href="https://openreview.net/forum?id=nSUMQhITdd" class="links">Openreview</a> </li>-->
+
+<!--			　　<li> Code: <a href="https://github.com/EllisonKuang/CGDM" class="links">Github</a> </li>-->
+<!--			</ul>-->
+<!--		</p>-->
+
+		<p class='p2'> Citation</p>
+		<p>
+			@inproceedings{<br>
+			kuang2026connecting,<br>
+			title={Connecting Generation with Compression: Unified Generative Coding with Semantic Guidance},<br>
+			author={Haowei Kuang and Yu Cao and Wenhan Yang and Zongming Guo and Jiaying Liu},<br>
+			booktitle={IEEE International Conference on Multimedia and Expo},<br>
+			year={2026}
+			}
+		</p>
+		
+		<p class='left'>
+			<ul style="line-height:15px">
+			    Return to <a href="http://39.96.165.147/Projects.html" class="links">STRUCT Project.</a>
+			</ul>
+		</p>
+
+</html>
